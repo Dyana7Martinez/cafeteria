@@ -1,0 +1,43 @@
+.card {
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.card-header {
+  background: linear-gradient(45deg, #6f4e37, #8b4513);
+  color: white;
+  border-radius: 10px 10px 0 0 !important;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, #6f4e37, #8b4513);
+  border: none;
+  border-radius: 25px;
+  
+  &:hover {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+  }
+}
+
+.table {
+  th {
+    border-top: none;
+    font-weight: 600;
+    color: #6f4e37;
+  }
+}
+
+.badge {
+  font-size: 0.75rem;
+}
+
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+  
+  &:focus {
+    border-color: #6f4e37;
+    box-shadow: 0 0 0 0.2rem rgba(111, 78, 55, 0.25);
+  }
+}

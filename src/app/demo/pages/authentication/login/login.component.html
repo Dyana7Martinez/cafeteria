@@ -1,0 +1,80 @@
+<div class="auth-main">
+  <div class="auth-wrapper v3">
+    <div class="auth-form">
+      <div class="card my-5">
+        <div class="card-body">
+          <div class="d-flex justify-content-center mb-4">
+            <div class="text-center">
+              <div class="coffee-logo mb-3">
+                <i class="fas fa-coffee fa-4x text-warning"></i>
+              </div>
+              <h2 class="text-primary fw-bold mb-2">BeanFlow</h2>
+              <p class="text-muted">Cafetería</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="d-flex justify-content-center">
+              <div class="auth-header">
+                <h3 class="text-secondary mt-3"><b>Bienvenido de Nuevo</b></h3>
+                <p class="fs-5 mt-2 text-muted">Ingresa tus credenciales para continuar</p>
+              </div>
+            </div>
+          </div>
+          <h5 class="my-4 d-flex justify-content-center text-secondary">Iniciar Sesión</h5>
+          
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="form-floating mb-3">
+              <input 
+                type="email" 
+                class="form-control" 
+                id="floatingInput" 
+                formControlName="email"
+                [class.is-invalid]="email?.invalid && email?.touched"
+                placeholder="correo@ejemplo.com" />
+              <label for="floatingInput">Correo electrónico</label>
+              <div class="invalid-feedback" *ngIf="email?.invalid && email?.touched">
+                {{ getFieldError('email') }}
+              </div>
+            </div>
+            
+            <div class="form-floating mb-3">
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                formControlName="password"
+                [class.is-invalid]="password?.invalid && password?.touched"
+                placeholder="Contraseña" />
+              <label for="password">Contraseña</label>
+              <div class="invalid-feedback" *ngIf="password?.invalid && password?.touched">
+                {{ getFieldError('password') }}
+              </div>
+            </div>
+            
+            <div class="d-flex mt-1 justify-content-start">
+              <div class="form-check">
+                <input 
+                  class="form-check-input input-primary" 
+                  type="checkbox" 
+                  id="customCheckc1" 
+                  formControlName="rememberMe" />
+                <label class="form-check-label text-muted" for="customCheckc1">Recordarme</label>
+              </div>
+            </div>
+            
+            <div class="d-grid mt-4">
+              <button 
+                type="submit" 
+                class="btn btn-primary"
+                [disabled]="isLoading">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                {{ isLoading ? 'Iniciando...' : 'Iniciar Sesión' }}
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
